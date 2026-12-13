@@ -1,0 +1,717 @@
+import { useState } from 'react'
+import './App.css'
+
+const appointmentUrl =
+  'https://www.sugathiclinic.com/'
+
+const expertise = [
+  {
+    title: 'Medical Gastroenterology',
+    text: 'Evidence-based evaluation and long-term care for complex digestive disorders.',
+    icon: 'stomach',
+  },
+  {
+    title: 'Liver & Hepatology',
+    text: 'Care for liver diseases, cirrhosis, portal hypertension and fatty liver.',
+    icon: 'liver',
+  },
+  {
+    title: 'Pancreatic & Biliary',
+    text: 'Diagnosis and treatment for pancreatic, gallbladder and bile duct disorders.',
+    icon: 'pancreas',
+  },
+  {
+    title: 'Inflammatory Bowel Disease',
+    text: 'Personalised care for ulcerative colitis, Crohn’s disease and related symptoms.',
+    icon: 'ibd',
+  },
+]
+
+const conditions = [
+  'Acidity & GERD',
+  'Irritable bowel syndrome',
+  'Chronic abdominal pain',
+  'Inflammatory bowel disease',
+  'Fatty liver disease',
+  'Cirrhosis & portal hypertension',
+  'Gallbladder & biliary disorders',
+  'Pancreatic disorders',
+  'GI bleeding',
+  'Swallowing difficulties',
+]
+
+const procedures = [
+  'Upper GI endoscopy',
+  'Colonoscopy',
+  'Polypectomy & EMR',
+  'Endoscopic submucosal dissection',
+  'ERCP',
+  'Endoscopic ultrasound',
+  'EUS-guided biopsy',
+  'PEG tube placement',
+]
+
+function Icon({ name, size = 24 }) {
+  const paths = {
+    stomach: (
+      <>
+        <path d="M7 3c4 0 5 2 5 5v3c0 2 1 3 3 3 2 0 3-1 3-3V8" />
+        <path d="M7 3c-2 2-2 5-1 8 1 4 4 6 8 6 4 0 6-3 6-7" />
+      </>
+    ),
+    liver: (
+      <>
+        <path d="M4 10c4-5 10-5 16-2 2 1 3 3 2 5-1 3-4 5-8 5-5 0-8-2-10-5-1-1-1-2 0-3Z" />
+        <path d="M12 7c1 2 1 4 0 6" />
+      </>
+    ),
+    pancreas: (
+      <>
+        <path d="M5 9c4-3 8-2 11 1 2 2 4 2 5 0" />
+        <path d="M6 15c4-3 7-2 10 0 2 1 4 1 5-1" />
+      </>
+    ),
+    ibd: (
+      <>
+        <path d="M5 5c4 0 4 3 7 3s3-3 7-3" />
+        <path d="M5 19c4 0 4-3 7-3s3 3 7 3" />
+        <path d="M5 5c-1 4 2 5 2 7s-3 3-2 7M19 5c1 4-2 5-2 7s3 3 2 7" />
+      </>
+    ),
+    arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
+    phone: (
+      <>
+        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
+      </>
+    ),
+    calendar: (
+      <>
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M16 3v4M8 3v4M3 10h18" />
+      </>
+    ),
+    check: <path d="m5 12 4 4L19 6" />,
+    shield: (
+      <>
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+        <path d="m9 12 2 2 4-4" />
+      </>
+    ),
+    clock: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </>
+    ),
+    location: (
+      <>
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </>
+    ),
+  }
+
+  return (
+    <svg
+      aria-hidden="true"
+      className="icon"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {paths[name]}
+    </svg>
+  )
+}
+
+function DoctorIllustration() {
+  return (
+    <svg
+      className="doctor-illustration"
+      viewBox="0 0 540 620"
+      role="img"
+      aria-labelledby="doctor-illustration-title doctor-illustration-desc"
+    >
+      <title id="doctor-illustration-title">Dr. Girish P. V. profile illustration</title>
+      <desc id="doctor-illustration-desc">
+        A modern illustration of a gastroenterologist in a clinical setting.
+      </desc>
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#dff7f3" />
+          <stop offset="1" stopColor="#eefbf9" />
+        </linearGradient>
+        <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff" />
+          <stop offset="1" stopColor="#edf7f5" />
+        </linearGradient>
+      </defs>
+      <circle cx="270" cy="300" r="244" fill="url(#bg)" />
+      <circle cx="110" cy="146" r="72" fill="#b6ebe2" opacity=".55" />
+      <circle cx="438" cy="110" r="52" fill="#f4cdb9" opacity=".4" />
+      <path d="M69 478c69-79 111-116 197-115 89 1 139 40 205 115v142H69Z" fill="#0d5c55" />
+      <path d="M169 389c18-40 62-62 101-62 43 0 86 22 103 63l-48 135H212Z" fill="#f2bb99" />
+      <path d="M162 376c22-16 53-30 76-30h67c25 0 52 14 72 30l-32 69-43-28-32 37-32-37-43 28Z" fill="url(#coat)" />
+      <path d="M175 400c7 87 48 150 95 150 49 0 91-62 96-150l-35-31-61 75-61-75Z" fill="#fff" />
+      <path d="M202 307c-7-74 18-118 68-118 52 0 77 45 68 118-7 56-31 92-68 92-36 0-61-36-68-92Z" fill="#f2bb99" />
+      <path d="M195 257c-2-58 25-100 74-100 56 0 83 43 74 99-30-12-48-34-60-58-22 34-53 54-88 59Z" fill="#252d31" />
+      <path d="M218 274c9-7 20-7 29 0M293 274c9-7 20-7 29 0" fill="none" stroke="#34383a" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="232" cy="276" r="3" fill="#34383a" />
+      <circle cx="308" cy="276" r="3" fill="#34383a" />
+      <path d="M270 283v24l-10 7h20" fill="none" stroke="#d69778" strokeWidth="3" strokeLinecap="round" />
+      <path d="M244 329c17 13 35 13 52 0" fill="none" stroke="#9c5f52" strokeWidth="3" strokeLinecap="round" />
+      <path d="M215 457c18 16 37 24 55 24 19 0 39-8 57-24" fill="none" stroke="#d8ebe8" strokeWidth="3" />
+      <path d="M283 448h40v74h-40Z" fill="#0d5c55" />
+      <circle cx="303" cy="470" r="8" fill="#93d9cf" />
+      <path d="M303 478v26" stroke="#93d9cf" strokeWidth="3" />
+      <path d="M160 467c24 18 39 47 44 87M380 467c-24 18-39 47-44 87" fill="none" stroke="#0d5c55" strokeWidth="24" strokeLinecap="round" />
+      <path d="M202 387c-16 26-26 65-26 107M338 387c16 26 26 65 26 107" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
+      <path d="M194 334c-28 28-43 61-49 98M346 334c28 28 43 61 49 98" fill="none" stroke="#f2bb99" strokeWidth="22" strokeLinecap="round" />
+      <circle cx="85" cy="439" r="46" fill="#fff" opacity=".86" />
+      <path d="M67 438h36M85 420v36" stroke="#0d5c55" strokeWidth="8" strokeLinecap="round" />
+      <circle cx="448" cy="212" r="42" fill="#fff" opacity=".9" />
+      <path d="M426 212h44M448 190v44" stroke="#0d5c55" strokeWidth="7" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function ProfilePage() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  return (
+    <>
+      <a className="skip-link" href="#profile-content">
+        Skip to profile content
+      </a>
+      <header className="site-header">
+        <div className="topbar">
+          <div className="container topbar-inner">
+            <p>Specialised gastroenterology care in Jayanagar, Bengaluru</p>
+            <a href="tel:+919019929234">
+              <Icon name="phone" size={16} />
+              +91 90199 29234
+            </a>
+          </div>
+        </div>
+        <nav className="nav container" aria-label="Profile navigation">
+          <a className="brand" href="../" aria-label="Dr. Girish P. V. home">
+            <span className="brand-mark">G</span>
+            <span>
+              <strong>Dr. Girish P. V.</strong>
+              <small>Gastroenterologist &amp; Hepatologist</small>
+            </span>
+          </a>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="profile-menu"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <span />
+            <span />
+            <span />
+            <span className="sr-only">Toggle menu</span>
+          </button>
+          <div id="profile-menu" className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
+            <a href="../" onClick={() => setMenuOpen(false)}>Home</a>
+            <a href="../#specialities" onClick={() => setMenuOpen(false)}>Specialities</a>
+            <a href="./" className="active-link" aria-current="page">Profile</a>
+            <a href="../#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+            <a className="button button-small" href={appointmentUrl} target="_blank" rel="noreferrer">
+              Book appointment
+            </a>
+          </div>
+        </nav>
+      </header>
+
+      <main id="profile-content">
+        <section className="profile-hero">
+          <div className="container profile-hero-grid">
+            <div>
+              <span className="eyebrow">Professional profile</span>
+              <h1>Dr. Girish P. V.</h1>
+              <p className="profile-role">Consultant – Medical Gastroenterology</p>
+              <p className="profile-lead">
+                Gastroenterologist and hepatologist with over 15 years of clinical and
+                endoscopic experience, providing evidence-based care for complex digestive,
+                liver, pancreatic and biliary disorders.
+              </p>
+              <div className="profile-actions">
+                <a className="button" href={appointmentUrl} target="_blank" rel="noreferrer">
+                  <Icon name="calendar" size={20} />
+                  Book an appointment
+                </a>
+                <a className="text-link" href="#profile-details">
+                  View full profile
+                  <Icon name="arrow" size={18} />
+                </a>
+              </div>
+            </div>
+            <div className="profile-portrait">
+              <DoctorIllustration />
+            </div>
+          </div>
+        </section>
+
+        <section className="profile-summary" aria-label="Profile summary">
+          <div className="container profile-summary-grid">
+            <div><strong>15+</strong><span>Years of experience</span></div>
+            <div><strong>MBBS, MD - General Medicine, DM - Gastroenterology</strong><span>Medical qualifications</span></div>
+            <div><strong>ESD &amp; EUS</strong><span>Advanced fellowships in Japan</span></div>
+            <div><strong>Jayanagar</strong><span>Sugathi Clinic, Bengaluru</span></div>
+          </div>
+        </section>
+
+        <section className="section profile-details" id="profile-details">
+          <div className="container profile-details-grid">
+            <article>
+              <span className="eyebrow">About the doctor</span>
+              <h2>Clinical expertise with a personalised approach</h2>
+              <p>
+                Dr. Girish P. V. is currently practising as a Consultant – Medical
+                Gastroenterology at Sugathi Clinic, Jayanagar, Bengaluru. His
+                practice spans diagnostic and advanced therapeutic endoscopy, with a
+                particular focus on gastrointestinal, hepatic, pancreatic and biliary care.
+              </p>
+              <p>
+                He combines detailed diagnostic evaluation with clear communication and
+                personalised long-term treatment. Patients receive care for routine digestive
+                symptoms as well as complex conditions requiring advanced endoscopic
+                intervention.
+              </p>
+            </article>
+            <aside className="profile-credential-card">
+              <h3>Qualifications</h3>
+              <ul>
+                <li><strong>MBBS</strong><span>Medical degree</span></li>
+                <li><strong>MD - General Medicine</strong><span>Postgraduate medical degree</span></li>
+                <li><strong>DM - Gastroenterology</strong><span>St. John’s Medical College, Bengaluru</span></li>
+                <li><strong>ESD &amp; EUS Fellowship</strong><span>Advanced fellowship training in Japan</span></li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section className="section profile-expertise">
+          <div className="container">
+            <div className="section-heading centered">
+              <span className="eyebrow">Clinical focus</span>
+              <h2>Comprehensive gastroenterology care</h2>
+            </div>
+            <div className="profile-expertise-grid">
+              {expertise.map((item) => (
+                <article key={item.title}>
+                  <span><Icon name={item.icon} size={28} /></span>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section profile-practice">
+          <div className="container profile-practice-grid">
+            <div>
+              <span className="eyebrow">Current practice</span>
+              <h2>Consulting at Sugathi Clinic, Jayanagar</h2>
+              <p>
+                Dr. Girish provides full-spectrum outpatient, inpatient and interventional
+                endoscopy services at Sugathi Clinic, Jayanagar, Bengaluru.
+              </p>
+              <div className="profile-location">
+                <Icon name="location" size={22} />
+                <span>
+                  <strong>Sugathi Clinic – Jayanagar</strong>
+                  Bengaluru, Karnataka
+                </span>
+              </div>
+            </div>
+            <div className="profile-services">
+              <h3>Services include</h3>
+              {procedures.map((procedure) => (
+                <div key={procedure}>
+                  <Icon name="check" size={18} />
+                  {procedure}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="profile-cta">
+          <div className="container profile-cta-card">
+            <div>
+              <span className="eyebrow">Consultation</span>
+              <h2>Schedule a consultation</h2>
+              <p>Book an appointment with Dr. Girish P. V. through Sugathi Clinic.</p>
+            </div>
+            <a className="button button-light" href={appointmentUrl} target="_blank" rel="noreferrer">
+              <Icon name="calendar" size={20} />
+              Book appointment
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container footer-grid">
+          <div>
+            <a className="brand brand-light" href="../">
+              <span className="brand-mark">G</span>
+              <span>
+                <strong>Dr. Girish P. V.</strong>
+                <small>Gastroenterologist &amp; Hepatologist</small>
+              </span>
+            </a>
+            <p>Comprehensive gastroenterology and hepatology care at Sugathi Clinic, Jayanagar.</p>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <a href="../">Home</a>
+            <a href="./">Profile</a>
+            <a href="../#specialities">Specialities</a>
+          </div>
+          <div>
+            <h3>Consultation</h3>
+            <p>Sugathi Clinic<br />Jayanagar, Bengaluru</p>
+            <a href="tel:+919019929234">+91 90199 29234</a>
+          </div>
+        </div>
+        <div className="container footer-bottom">
+          <p>© 2026 Dr. Girish P. V. All rights reserved.</p>
+          <p>Medical information on this website is not a substitute for professional advice.</p>
+        </div>
+      </footer>
+    </>
+  )
+}
+
+function App({ route = '/' }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  if (route === '/profile' || route === '/profile/') {
+    return <ProfilePage />
+  }
+
+  return (
+    <>
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
+
+      <header className="site-header">
+        <div className="topbar">
+          <div className="container topbar-inner">
+            <p>Specialised gastroenterology care in Jayanagar, Bengaluru</p>
+            <a href="tel:+919019929234">
+              <Icon name="phone" size={16} />
+              +91 90199 29234
+            </a>
+          </div>
+        </div>
+        <nav className="nav container" aria-label="Main navigation">
+          <a className="brand" href="#home" aria-label="Dr. Girish P. V. home">
+            <span className="brand-mark">G</span>
+            <span>
+              <strong>Dr. Girish P. V.</strong>
+              <small>Gastroenterologist &amp; Hepatologist</small>
+            </span>
+          </a>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="main-menu"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <span />
+            <span />
+            <span />
+            <span className="sr-only">Toggle menu</span>
+          </button>
+          <div id="main-menu" className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
+            <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+            <a href="profile/" onClick={() => setMenuOpen(false)}>Profile</a>
+            <a href="#specialities" onClick={() => setMenuOpen(false)}>Specialities</a>
+            <a href="#procedures" onClick={() => setMenuOpen(false)}>Procedures</a>
+            <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+            <a className="button button-small" href={appointmentUrl} target="_blank" rel="noreferrer">
+              Book appointment
+            </a>
+          </div>
+        </nav>
+      </header>
+
+      <main id="main-content">
+        <section className="hero" id="home">
+          <div className="hero-shape hero-shape-one" />
+          <div className="hero-shape hero-shape-two" />
+          <div className="container hero-grid">
+            <div className="hero-copy">
+              <span className="eyebrow">Consultant – Medical Gastroenterology</span>
+              <h1>Expert digestive care,<br /><em>with a human touch.</em></h1>
+              <p className="hero-intro">
+                Consult Dr. Girish P. V., a gastroenterologist and hepatologist providing
+                evidence-based care for complex digestive, liver, pancreatic and biliary disorders.
+              </p>
+              <div className="hero-actions">
+                <a className="button" href={appointmentUrl} target="_blank" rel="noreferrer">
+                  <Icon name="calendar" size={20} />
+                  Book an appointment
+                </a>
+                <a className="text-link" href="#specialities">
+                  Explore services
+                  <Icon name="arrow" size={18} />
+                </a>
+              </div>
+              <div className="hero-trust">
+                <div>
+                  <strong>15+</strong>
+                  <span>Years of experience</span>
+                </div>
+                <div>
+                  <strong>MBBS, MD - General Medicine, DM - Gastroenterology</strong>
+                  <span>Specialist qualifications</span>
+                </div>
+              </div>
+            </div>
+            <div className="hero-visual">
+              <div className="portrait-frame">
+                <DoctorIllustration />
+                <div className="availability-card">
+                  <span className="pulse" />
+                  <div>
+                    <strong>Consulting at</strong>
+                    <span>Sugathi Clinic, Jayanagar</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="trust-strip" aria-label="Practice highlights">
+          <div className="container trust-grid">
+            <div>
+              <span className="trust-icon"><Icon name="shield" /></span>
+              <p><strong>Advanced care</strong><span>Evidence-based treatment</span></p>
+            </div>
+            <div>
+              <span className="trust-icon"><Icon name="clock" /></span>
+              <p><strong>15+ years</strong><span>Clinical &amp; endoscopic experience</span></p>
+            </div>
+            <div>
+              <span className="trust-icon"><Icon name="location" /></span>
+              <p><strong>Jayanagar</strong><span>Sugathi Clinic, Bengaluru</span></p>
+            </div>
+          </div>
+        </section>
+
+        <section className="section about" id="about">
+          <div className="container about-grid">
+            <div className="section-heading">
+              <span className="eyebrow">About Dr. Girish P. V.</span>
+              <h2>Clinical precision,<br />compassionate care.</h2>
+              <p>
+                Dr. Girish P. V. is a distinguished gastroenterologist and hepatologist
+                currently practising as a Consultant – Medical Gastroenterology at
+                Sugathi Clinic, Jayanagar, Bengaluru.
+              </p>
+            </div>
+            <div className="about-content">
+              <p>
+                With over 15 years of clinical and endoscopic experience, he provides
+                comprehensive care for gastrointestinal, hepatic, pancreatic and biliary
+                disorders. His approach combines detailed diagnostic evaluation, clear
+                communication and personalised, long-term digestive wellness.
+              </p>
+              <div className="qualification-card">
+                <span>Qualifications</span>
+                <strong>MBBS, MD - General Medicine, DM - Gastroenterology</strong>
+                <p>ESD &amp; EUS fellowship – Japan</p>
+              </div>
+              <a className="text-link" href="#procedures">
+                View advanced procedures
+                <Icon name="arrow" size={18} />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="section specialties" id="specialities">
+          <div className="container">
+            <div className="section-heading centered">
+              <span className="eyebrow">Areas of expertise</span>
+              <h2>Specialised care for every digestive concern</h2>
+              <p>
+                Comprehensive outpatient, inpatient and advanced endoscopy services
+                for routine and complex gastroenterology conditions.
+              </p>
+            </div>
+            <div className="expertise-grid">
+              {expertise.map((item) => (
+                <article className="expertise-card" key={item.title}>
+                  <span className="card-icon"><Icon name={item.icon} size={30} /></span>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                  <a href="#contact" aria-label={`Learn more about ${item.title}`}>
+                    <Icon name="arrow" size={20} />
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section conditions">
+          <div className="container conditions-grid">
+            <div className="conditions-copy">
+              <span className="eyebrow">Conditions treated</span>
+              <h2>Answers and care for complex symptoms</h2>
+              <p>
+                From common digestive complaints to advanced liver and pancreatic conditions,
+                consultations are focused on identifying the cause and building an appropriate
+                treatment plan.
+              </p>
+              <a className="button button-outline" href={appointmentUrl} target="_blank" rel="noreferrer">
+                Request consultation
+              </a>
+            </div>
+            <div className="condition-list">
+              {conditions.map((condition) => (
+                <div key={condition}>
+                  <span><Icon name="check" size={18} /></span>
+                  {condition}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section procedures" id="procedures">
+          <div className="container">
+            <div className="procedure-header">
+              <div className="section-heading">
+                <span className="eyebrow">Advanced procedures</span>
+                <h2>Minimally invasive expertise</h2>
+              </div>
+              <p>
+                Advanced diagnostic and therapeutic endoscopy for accurate assessment,
+                minimally invasive treatment and improved patient outcomes.
+              </p>
+            </div>
+            <div className="procedure-grid">
+              {procedures.map((procedure, index) => (
+                <article key={procedure}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <h3>{procedure}</h3>
+                  <p>
+                    {index < 4
+                      ? 'Precise diagnostic and therapeutic assessment using modern endoscopic techniques.'
+                      : 'Specialised intervention for complex gastrointestinal and biliary conditions.'}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section care">
+          <div className="container care-grid">
+            <div className="care-panel">
+              <span className="eyebrow">A thoughtful approach</span>
+              <h2>Care that starts with listening</h2>
+              <p>
+                Every consultation focuses on understanding symptoms, reviewing the complete
+                clinical picture and explaining the next steps clearly.
+              </p>
+              <ul>
+                <li><Icon name="check" size={18} /> Detailed diagnostic evaluation</li>
+                <li><Icon name="check" size={18} /> Clear discussion of treatment options</li>
+                <li><Icon name="check" size={18} /> Personalised follow-up and long-term care</li>
+              </ul>
+            </div>
+            <div className="care-quote">
+              <span className="quote-mark">“</span>
+              <blockquote>
+                The goal is not only to treat the condition, but to help every patient
+                understand their health and feel confident about the care plan.
+              </blockquote>
+              <p>— Dr. Girish P. V.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="cta-section" id="contact">
+          <div className="container cta-card">
+            <div>
+              <span className="eyebrow">Appointments</span>
+              <h2>Ready to discuss your digestive health?</h2>
+              <p>
+                Schedule a consultation with Dr. Girish P. V. at Sugathi Clinic,
+                Jayanagar, Bengaluru.
+              </p>
+            </div>
+            <div className="cta-actions">
+              <a className="button button-light" href={appointmentUrl} target="_blank" rel="noreferrer">
+                <Icon name="calendar" size={20} />
+                Book appointment
+              </a>
+              <a className="button button-ghost" href="tel:+919019929234">
+                <Icon name="phone" size={20} />
+                +91 90199 29234
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container footer-grid">
+          <div>
+            <a className="brand brand-light" href="#home">
+              <span className="brand-mark">G</span>
+              <span>
+                <strong>Dr. Girish P. V.</strong>
+                <small>Gastroenterologist &amp; Hepatologist</small>
+              </span>
+            </a>
+            <p>
+              Comprehensive gastroenterology and hepatology care at Sugathi Clinic,
+              Jayanagar, Bengaluru.
+            </p>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <a href="#about">About</a>
+            <a href="#specialities">Specialities</a>
+            <a href="#procedures">Procedures</a>
+          </div>
+          <div>
+            <h3>Consultation</h3>
+            <p>Sugathi Clinic<br />Jayanagar, Bengaluru</p>
+            <a href="tel:+919019929234">+91 90199 29234</a>
+          </div>
+          <div>
+            <h3>Appointment</h3>
+            <a href={appointmentUrl} target="_blank" rel="noreferrer">Visit Sugathi Clinic</a>
+            <a href="#contact">Request a consultation</a>
+          </div>
+        </div>
+        <div className="container footer-bottom">
+          <p>© 2026 Dr. Girish P. V. All rights reserved.</p>
+          <p>Medical information on this website is not a substitute for professional advice.</p>
+        </div>
+      </footer>
+    </>
+  )
+}
+
+export default App
