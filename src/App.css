@@ -1195,6 +1195,25 @@
   color: var(--teal);
 }
 
+.profile-location-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.profile-location-grid .profile-location {
+  margin-top: 0;
+}
+
+.profile-location-grid a.profile-location {
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.profile-location-grid a.profile-location:hover {
+  transform: translateX(4px);
+  background: #e8f5f2;
+}
+
 .profile-location span,
 .profile-location strong {
   display: block;

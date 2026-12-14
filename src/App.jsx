@@ -4,6 +4,8 @@ import doctorPhoto from './assets/dr-girish.jpg'
 
 const appointmentUrl =
   'https://www.sugathiclinic.com/'
+const manipalProfileUrl =
+  'https://www.manipalhospitals.com/electronicscity/doctors/dr-girish-p-v-medical-gastroenterologist/'
 
 const expertise = [
   {
@@ -162,7 +164,7 @@ function ProfilePage() {
       <header className="site-header">
         <div className="topbar">
           <div className="container topbar-inner">
-            <p>Specialised gastroenterology care in Jayanagar, Bengaluru</p>
+            <p>Specialised gastroenterology care in Jayanagar &amp; Electronic City</p>
             <a href="tel:+919019929234">
               <Icon name="phone" size={16} />
               +91 90199 29234
@@ -241,7 +243,7 @@ function ProfilePage() {
             <div><strong>15+</strong><span>Years of experience</span></div>
             <div><strong>MBBS, MD - General Medicine, DM - Gastroenterology</strong><span>Medical qualifications</span></div>
             <div><strong>ESD &amp; EUS</strong><span>Advanced fellowships in Japan</span></div>
-            <div><strong>Jayanagar</strong><span>Sugathi Clinic, Bengaluru</span></div>
+            <div><strong>Two locations</strong><span>Sugathi Clinic &amp; Manipal Hospital</span></div>
           </div>
         </section>
 
@@ -254,9 +256,9 @@ function ProfilePage() {
                 Dr. Girish P. V. (Dr. Girish P. Veeranna) is a distinguished medical
                 gastroenterologist and hepatologist with over 15 years of extensive clinical
                 and endoscopic experience. He is currently practising as a Consultant –
-                Medical Gastroenterology at Sugathi Clinic, Jayanagar, Bengaluru, providing
-                evidence-based care for complex gastrointestinal, hepatic, pancreatic and
-                biliary disorders.
+                Medical Gastroenterology at Sugathi Clinic, Jayanagar and Manipal Hospital,
+                Electronic City, Bengaluru, providing evidence-based care for complex
+                gastrointestinal, hepatic, pancreatic and biliary disorders.
               </p>
               <p>
                 He completed his MBBS and MD in General Medicine before completing his DM in
@@ -327,17 +329,31 @@ function ProfilePage() {
           <div className="container profile-practice-grid">
             <div>
               <span className="eyebrow">Current practice</span>
-              <h2>Consulting at Sugathi Clinic, Jayanagar</h2>
+              <h2>Consulting at two Bengaluru locations</h2>
               <p>
                 Dr. Girish provides full-spectrum outpatient, inpatient and interventional
-                endoscopy services at Sugathi Clinic, Jayanagar, Bengaluru.
+                endoscopy services at Sugathi Clinic and Manipal Hospital, Electronic City.
               </p>
-              <div className="profile-location">
-                <Icon name="location" size={22} />
-                <span>
-                  <strong>Sugathi Clinic – Jayanagar</strong>
-                  Bengaluru, Karnataka
-                </span>
+              <div className="profile-location-grid">
+                <div className="profile-location">
+                  <Icon name="location" size={22} />
+                  <span>
+                    <strong>Sugathi Clinic – Jayanagar</strong>
+                    Bengaluru, Karnataka
+                  </span>
+                </div>
+                <a
+                  className="profile-location"
+                  href={manipalProfileUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Icon name="location" size={22} />
+                  <span>
+                    <strong>Manipal Hospital – Electronic City</strong>
+                    Bengaluru, Karnataka
+                  </span>
+                </a>
               </div>
             </div>
             <div className="profile-services">
@@ -413,7 +429,7 @@ function ProfilePage() {
                 <small>Gastroenterologist &amp; Hepatologist</small>
               </span>
             </a>
-            <p>Comprehensive gastroenterology and hepatology care at Sugathi Clinic, Jayanagar.</p>
+            <p>Comprehensive gastroenterology and hepatology care at Sugathi Clinic and Manipal Hospital.</p>
           </div>
           <div>
             <h3>Explore</h3>
@@ -424,6 +440,7 @@ function ProfilePage() {
           <div>
             <h3>Consultation</h3>
             <p>Sugathi Clinic<br />Jayanagar, Bengaluru</p>
+            <p>Manipal Hospital<br />Electronic City, Bengaluru</p>
             <a href="tel:+919019929234">+91 90199 29234</a>
           </div>
         </div>
@@ -457,7 +474,7 @@ function App({ route = '/' }) {
       <header className="site-header">
         <div className="topbar">
           <div className="container topbar-inner">
-            <p>Specialised gastroenterology care in Jayanagar, Bengaluru</p>
+            <p>Specialised gastroenterology care in Jayanagar &amp; Electronic City</p>
             <a href="tel:+919019929234">
               <Icon name="phone" size={16} />
               +91 90199 29234
@@ -545,7 +562,7 @@ function App({ route = '/' }) {
                   <span className="pulse" />
                   <div>
                     <strong>Consulting at</strong>
-                    <span>Sugathi Clinic, Jayanagar</span>
+                    <span>Sugathi Clinic &amp; Manipal Hospital</span>
                   </div>
                 </div>
               </div>
@@ -565,7 +582,7 @@ function App({ route = '/' }) {
             </div>
             <div>
               <span className="trust-icon"><Icon name="location" /></span>
-              <p><strong>Jayanagar</strong><span>Sugathi Clinic, Bengaluru</span></p>
+              <p><strong>Two locations</strong><span>Sugathi Clinic &amp; Manipal Hospital</span></p>
             </div>
           </div>
         </section>
@@ -578,7 +595,7 @@ function App({ route = '/' }) {
               <p>
                 Dr. Girish P. V. is a distinguished gastroenterologist and hepatologist
                 currently practising as a Consultant – Medical Gastroenterology at
-                Sugathi Clinic, Jayanagar, Bengaluru.
+                Sugathi Clinic, Jayanagar and Manipal Hospital, Electronic City, Bengaluru.
               </p>
             </div>
             <div className="about-content">
@@ -711,8 +728,8 @@ function App({ route = '/' }) {
               <span className="eyebrow">Appointments</span>
               <h2>Ready to discuss your digestive health?</h2>
               <p>
-                Schedule a consultation with Dr. Girish P. V. at Sugathi Clinic,
-                Jayanagar, Bengaluru.
+                Schedule a consultation with Dr. Girish P. V. through Sugathi Clinic.
+                He also practices at Manipal Hospital, Electronic City.
               </p>
             </div>
             <div className="cta-actions">
@@ -740,8 +757,8 @@ function App({ route = '/' }) {
               </span>
             </a>
             <p>
-              Comprehensive gastroenterology and hepatology care at Sugathi Clinic,
-              Jayanagar, Bengaluru.
+              Comprehensive gastroenterology and hepatology care at Sugathi Clinic and
+              Manipal Hospital, Electronic City.
             </p>
           </div>
           <div>
@@ -753,6 +770,7 @@ function App({ route = '/' }) {
           <div>
             <h3>Consultation</h3>
             <p>Sugathi Clinic<br />Jayanagar, Bengaluru</p>
+            <p>Manipal Hospital<br />Electronic City, Bengaluru</p>
             <a href="tel:+919019929234">+91 90199 29234</a>
           </div>
           <div>
