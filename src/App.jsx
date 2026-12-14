@@ -52,6 +52,27 @@ const procedures = [
   'PEG tube placement',
 ]
 
+const publications = [
+  'Clinical, demographic characteristics and outcome in 65 patients with hepatocellular carcinoma',
+  'Oxaliplatin and Capecitabine chemotherapy-induced steatohepatitis with granulomatous inflammation of the liver',
+  'A Rare Cause of Acute Liver Failure',
+  'Drug-induced liver injury associated with Stevens-Johnson Syndrome / Toxic Epidermal Necrolysis: Patient characterisation, causes and outcome in 36 cases',
+  'Renal Biopsy Histopathological Features in Patients with Cirrhosis: Post Mortem Study of 27 Patients',
+  'Primary Malignant Melanoma of the Liver: 2 Case Reports',
+  'Complete Remission of HCC with Portal Vein Thrombosis on Sorafenib Monotherapy',
+]
+
+const fieldExpertise = [
+  'Medical Gastroenterology',
+  'Gastrointestinal Disorders',
+  'Liver Diseases',
+  'Pancreatic and Biliary Disorders',
+  'Inflammatory Bowel Disease',
+  'Acid-peptic Disorders',
+  'Functional Gastrointestinal Disorders',
+  'Diagnostic and Therapeutic Gastrointestinal Endoscopy',
+]
+
 function Icon({ name, size = 24 }) {
   const paths = {
     stomach: (
@@ -229,27 +250,57 @@ function ProfilePage() {
               <span className="eyebrow">About the doctor</span>
               <h2>Clinical expertise with a personalised approach</h2>
               <p>
-                Dr. Girish P. V. is currently practising as a Consultant – Medical
-                Gastroenterology at Sugathi Clinic, Jayanagar, Bengaluru. His
-                practice spans diagnostic and advanced therapeutic endoscopy, with a
-                particular focus on gastrointestinal, hepatic, pancreatic and biliary care.
+                Dr. Girish P. V. (Dr. Girish P. Veeranna) is a distinguished medical
+                gastroenterologist and hepatologist with over 15 years of extensive clinical
+                and endoscopic experience. He is currently practising as a Consultant –
+                Medical Gastroenterology at Sugathi Clinic, Jayanagar, Bengaluru, providing
+                evidence-based care for complex gastrointestinal, hepatic, pancreatic and
+                biliary disorders.
               </p>
               <p>
-                He combines detailed diagnostic evaluation with clear communication and
-                personalised long-term treatment. Patients receive care for routine digestive
-                symptoms as well as complex conditions requiring advanced endoscopic
-                intervention.
+                He completed his MBBS and MD in General Medicine before completing his DM in
+                Gastroenterology from St. John’s Medical College, Bengaluru, under the
+                mentorship of Prof. Harshad Devarbhavi. He later pursued advanced fellowship
+                training in Japan, specialising in Endoscopic Ultrasound (EUS) and Endoscopic
+                Submucosal Dissection (ESD).
+              </p>
+              <p>
+                His advanced procedural repertoire includes diagnostic and therapeutic upper
+                GI endoscopy, dilatation, haemoclips, variceal ligation, sclerotherapy, glue
+                injection, APC, PEG placement, single/double balloon enteroscopy, colonoscopy,
+                EMR, ESD, ERCP and diagnostic/interventional EUS. He manages liver failure,
+                cirrhosis, portal hypertension, viral hepatitis, fatty liver disease,
+                inflammatory bowel disease, GERD and functional bowel disorders.
+              </p>
+              <p>
+                Dr. Girish combines refined procedural skills with a compassionate and
+                unhurried consultation style, ensuring detailed diagnostic evaluation, clear
+                communication and personalised long-term digestive care.
               </p>
             </article>
             <aside className="profile-credential-card">
-              <h3>Qualifications</h3>
+              <h3>Educational Qualification</h3>
               <ul>
-                <li><strong>MBBS</strong><span>Medical degree</span></li>
-                <li><strong>MD - General Medicine</strong><span>Postgraduate medical degree</span></li>
-                <li><strong>DM - Gastroenterology</strong><span>St. John’s Medical College, Bengaluru</span></li>
-                <li><strong>ESD &amp; EUS Fellowship</strong><span>Advanced fellowship training in Japan</span></li>
+                <li><strong>MBBS</strong><span>Rajiv Gandhi University of Health Sciences, 2004</span></li>
+                <li><strong>MD - General Medicine</strong><span>Jawaharlal Nehru Medical College, Belgaum, 2010</span></li>
+                <li><strong>DM - Gastroenterology</strong><span>St. John’s Medical College, 2016</span></li>
+                <li><strong>ESD &amp; EUS Fellowship</strong><span>Japan</span></li>
               </ul>
             </aside>
+          </div>
+        </section>
+
+        <section className="section profile-language">
+          <div className="container profile-language-card">
+            <div>
+              <span className="eyebrow">Languages Spoken</span>
+              <h2>Consultations in familiar languages</h2>
+            </div>
+            <div className="language-list">
+              <span>English</span>
+              <span>Kannada</span>
+              <span>Hindi</span>
+            </div>
           </div>
         </section>
 
@@ -297,6 +348,42 @@ function ProfilePage() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="section profile-field-expertise">
+          <div className="container">
+            <div className="section-heading centered">
+              <span className="eyebrow">Field of Expertise</span>
+              <h2>Specialised gastroenterology services</h2>
+            </div>
+            <div className="field-expertise-list">
+              {fieldExpertise.map((item) => (
+                <div key={item}>
+                  <Icon name="check" size={18} />
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section profile-publications">
+          <div className="container publications-grid">
+            <div>
+              <span className="eyebrow">Publications &amp; Presentations</span>
+              <h2>Research and academic contributions</h2>
+              <p>
+                Dr. Girish has authored publications and scientific presentations in indexed
+                journals and major forums including the Indian Journal of Gastroenterology
+                and INASL.
+              </p>
+            </div>
+            <ol className="publication-list">
+              {publications.map((publication) => (
+                <li key={publication}>{publication}</li>
+              ))}
+            </ol>
           </div>
         </section>
 
