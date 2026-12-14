@@ -255,7 +255,7 @@ function ProfilePage() {
             </div>
             <div className="profile-portrait">
               <img
-                src="../dr-girish.jpg"
+                src="../dr-girish.jpg?v=2"
                 alt="Dr. Girish P. V., gastroenterologist and hepatologist"
                 width="400"
                 height="560"
