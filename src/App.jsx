@@ -4,6 +4,7 @@ import doctorPhoto from './assets/dr-girish.jpg'
 
 const appointmentUrl =
   'https://www.sugathiclinic.com/'
+const appointmentPhoneUrl = 'tel:+919900158078'
 const manipalProfileUrl =
   'https://www.manipalhospitals.com/electronicscity/doctors/dr-girish-p-v-medical-gastroenterologist/'
 
@@ -197,7 +198,7 @@ function ProfilePage() {
             <a href="../#specialities" onClick={() => setMenuOpen(false)}>Specialities</a>
             <a href="#profile-services" onClick={() => setMenuOpen(false)}>Procedures</a>
             <a href="../#contact" onClick={() => setMenuOpen(false)}>Contact</a>
-            <a className="button button-small" href={appointmentUrl} target="_blank" rel="noreferrer">
+            <a className="button button-small" href={appointmentPhoneUrl}>
               Book appointment
             </a>
           </div>
@@ -217,7 +218,7 @@ function ProfilePage() {
                 liver, pancreatic and biliary disorders.
               </p>
               <div className="profile-actions">
-                <a className="button" href={appointmentUrl} target="_blank" rel="noreferrer">
+                <a className="button" href={appointmentPhoneUrl}>
                   <Icon name="calendar" size={20} />
                   Book an appointment
                 </a>
@@ -411,7 +412,7 @@ function ProfilePage() {
               <h2>Schedule a consultation</h2>
               <p>Book an appointment with Dr. Girish P. V. through Sugathi Clinic.</p>
             </div>
-            <a className="button button-light" href={appointmentUrl} target="_blank" rel="noreferrer">
+            <a className="button button-light" href={appointmentPhoneUrl}>
               <Icon name="calendar" size={20} />
               Book appointment
             </a>
@@ -507,7 +508,7 @@ function App({ route = '/' }) {
             <a href="#specialities" onClick={() => setMenuOpen(false)}>Specialities</a>
             <a href="#procedures" onClick={() => setMenuOpen(false)}>Procedures</a>
             <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
-            <a className="button button-small" href={appointmentUrl} target="_blank" rel="noreferrer">
+            <a className="button button-small" href={appointmentPhoneUrl}>
               Book appointment
             </a>
           </div>
@@ -527,7 +528,7 @@ function App({ route = '/' }) {
                 evidence-based care for complex digestive, liver, pancreatic and biliary disorders.
               </p>
               <div className="hero-actions">
-                <a className="button" href={appointmentUrl} target="_blank" rel="noreferrer">
+                <a className="button" href={appointmentPhoneUrl}>
                   <Icon name="calendar" size={20} />
                   Book an appointment
                 </a>
@@ -653,7 +654,7 @@ function App({ route = '/' }) {
                 consultations are focused on identifying the cause and building an appropriate
                 treatment plan.
               </p>
-              <a className="button button-outline" href={appointmentUrl} target="_blank" rel="noreferrer">
+              <a className="button button-outline" href={appointmentPhoneUrl}>
                 Request consultation
               </a>
             </div>
@@ -733,7 +734,7 @@ function App({ route = '/' }) {
               </p>
             </div>
             <div className="cta-actions">
-              <a className="button button-light" href={appointmentUrl} target="_blank" rel="noreferrer">
+              <a className="button button-light" href={appointmentPhoneUrl}>
                 <Icon name="calendar" size={20} />
                 Book appointment
               </a>
