@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import doctorPhoto from './assets/dr-girish.jpg'
 
 const appointmentUrl =
   'https://www.sugathiclinic.com/'
@@ -255,7 +256,7 @@ function ProfilePage() {
             </div>
             <div className="profile-portrait">
               <img
-                src="../dr-girish.jpg?v=2"
+                src={doctorPhoto}
                 alt="Dr. Girish P. V., gastroenterologist and hepatologist"
                 width="400"
                 height="560"
