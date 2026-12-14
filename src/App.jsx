@@ -130,57 +130,6 @@ function Icon({ name, size = 24 }) {
   )
 }
 
-function DoctorIllustration() {
-  return (
-    <svg
-      className="doctor-illustration"
-      viewBox="0 0 540 620"
-      role="img"
-      aria-labelledby="doctor-illustration-title doctor-illustration-desc"
-    >
-      <title id="doctor-illustration-title">Dr. Girish P. V. profile illustration</title>
-      <desc id="doctor-illustration-desc">
-        A modern illustration of a gastroenterologist in a clinical setting.
-      </desc>
-      <defs>
-        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#dff7f3" />
-          <stop offset="1" stopColor="#eefbf9" />
-        </linearGradient>
-        <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff" />
-          <stop offset="1" stopColor="#edf7f5" />
-        </linearGradient>
-      </defs>
-      <circle cx="270" cy="300" r="244" fill="url(#bg)" />
-      <circle cx="110" cy="146" r="72" fill="#b6ebe2" opacity=".55" />
-      <circle cx="438" cy="110" r="52" fill="#f4cdb9" opacity=".4" />
-      <path d="M69 478c69-79 111-116 197-115 89 1 139 40 205 115v142H69Z" fill="#0d5c55" />
-      <path d="M169 389c18-40 62-62 101-62 43 0 86 22 103 63l-48 135H212Z" fill="#f2bb99" />
-      <path d="M162 376c22-16 53-30 76-30h67c25 0 52 14 72 30l-32 69-43-28-32 37-32-37-43 28Z" fill="url(#coat)" />
-      <path d="M175 400c7 87 48 150 95 150 49 0 91-62 96-150l-35-31-61 75-61-75Z" fill="#fff" />
-      <path d="M202 307c-7-74 18-118 68-118 52 0 77 45 68 118-7 56-31 92-68 92-36 0-61-36-68-92Z" fill="#f2bb99" />
-      <path d="M195 257c-2-58 25-100 74-100 56 0 83 43 74 99-30-12-48-34-60-58-22 34-53 54-88 59Z" fill="#252d31" />
-      <path d="M218 274c9-7 20-7 29 0M293 274c9-7 20-7 29 0" fill="none" stroke="#34383a" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="232" cy="276" r="3" fill="#34383a" />
-      <circle cx="308" cy="276" r="3" fill="#34383a" />
-      <path d="M270 283v24l-10 7h20" fill="none" stroke="#d69778" strokeWidth="3" strokeLinecap="round" />
-      <path d="M244 329c17 13 35 13 52 0" fill="none" stroke="#9c5f52" strokeWidth="3" strokeLinecap="round" />
-      <path d="M215 457c18 16 37 24 55 24 19 0 39-8 57-24" fill="none" stroke="#d8ebe8" strokeWidth="3" />
-      <path d="M283 448h40v74h-40Z" fill="#0d5c55" />
-      <circle cx="303" cy="470" r="8" fill="#93d9cf" />
-      <path d="M303 478v26" stroke="#93d9cf" strokeWidth="3" />
-      <path d="M160 467c24 18 39 47 44 87M380 467c-24 18-39 47-44 87" fill="none" stroke="#0d5c55" strokeWidth="24" strokeLinecap="round" />
-      <path d="M202 387c-16 26-26 65-26 107M338 387c16 26 26 65 26 107" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
-      <path d="M194 334c-28 28-43 61-49 98M346 334c28 28 43 61 49 98" fill="none" stroke="#f2bb99" strokeWidth="22" strokeLinecap="round" />
-      <circle cx="85" cy="439" r="46" fill="#fff" opacity=".86" />
-      <path d="M67 438h36M85 420v36" stroke="#0d5c55" strokeWidth="8" strokeLinecap="round" />
-      <circle cx="448" cy="212" r="42" fill="#fff" opacity=".9" />
-      <path d="M426 212h44M448 190v44" stroke="#0d5c55" strokeWidth="7" strokeLinecap="round" />
-    </svg>
-  )
-}
-
 function ProfilePage() {
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -495,7 +444,15 @@ function App({ route = '/' }) {
             </div>
             <div className="hero-visual">
               <div className="portrait-frame">
-                <DoctorIllustration />
+                <div className="hero-photo-wrap">
+                  <img
+                    className="hero-photo"
+                    src={doctorPhoto}
+                    alt="Dr. Girish P. V., gastroenterologist and hepatologist"
+                    width="490"
+                    height="555"
+                  />
+                </div>
                 <div className="availability-card">
                   <span className="pulse" />
                   <div>

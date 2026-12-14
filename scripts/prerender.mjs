@@ -17,13 +17,6 @@ const vite = await createServer({
 
 try {
   const { render } = await vite.ssrLoadModule('/src/entry-server.jsx')
-  const homepageHtml = await readFile(outputFile, 'utf8')
-  const homepageAppHtml = render('/')
-  const prerenderedHomepage = homepageHtml.replace(
-    '<div id="root"></div>',
-    `<div id="root">${homepageAppHtml}</div>`,
-  )
-
   const assetFiles = await readdir(assetsDirectory)
   const doctorPhotoFile = assetFiles.find(
     (file) => file.startsWith('dr-girish-') && file.endsWith('.jpg'),
@@ -32,6 +25,16 @@ try {
   if (!doctorPhotoFile) {
     throw new Error('Bundled doctor photo was not found in dist/assets')
   }
+
+  const homepageHtml = await readFile(outputFile, 'utf8')
+  const homepageAppHtml = render('/').replaceAll(
+    '/src/assets/dr-girish.jpg',
+    `./assets/${doctorPhotoFile}`,
+  )
+  const prerenderedHomepage = homepageHtml.replace(
+    '<div id="root"></div>',
+    `<div id="root">${homepageAppHtml}</div>`,
+  )
 
   const profileHtml = (await readFile(profileOutputFile, 'utf8'))
     .replaceAll('./assets/', '../assets/')

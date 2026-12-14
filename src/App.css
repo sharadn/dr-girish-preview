@@ -341,10 +341,18 @@
   box-shadow: 0 30px 70px rgba(28, 90, 83, 0.15);
 }
 
-.doctor-illustration {
+.hero-photo-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.hero-photo {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .availability-card {
