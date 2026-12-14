@@ -190,9 +190,10 @@ function ProfilePage() {
             <span className="sr-only">Toggle menu</span>
           </button>
           <div id="profile-menu" className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
-            <a href="../" onClick={() => setMenuOpen(false)}>Home</a>
-            <a href="../#specialities" onClick={() => setMenuOpen(false)}>Specialities</a>
+            <a href="#profile-details" onClick={() => setMenuOpen(false)}>About</a>
             <a href="./" className="active-link" aria-current="page">Profile</a>
+            <a href="../#specialities" onClick={() => setMenuOpen(false)}>Specialities</a>
+            <a href="#profile-services" onClick={() => setMenuOpen(false)}>Procedures</a>
             <a href="../#contact" onClick={() => setMenuOpen(false)}>Contact</a>
             <a className="button button-small" href={appointmentUrl} target="_blank" rel="noreferrer">
               Book appointment
@@ -322,7 +323,7 @@ function ProfilePage() {
           </div>
         </section>
 
-        <section className="section profile-practice">
+        <section className="section profile-practice" id="profile-services">
           <div className="container profile-practice-grid">
             <div>
               <span className="eyebrow">Current practice</span>
