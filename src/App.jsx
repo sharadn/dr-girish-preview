@@ -165,9 +165,9 @@ function ProfilePage() {
         <div className="topbar">
           <div className="container topbar-inner">
             <p>Specialised gastroenterology care in Jayanagar &amp; Electronic City</p>
-            <a href="tel:+919019929234">
+            <a href="tel:+919900158078">
               <Icon name="phone" size={16} />
-              +91 90199 29234
+              9900158078
             </a>
           </div>
         </div>
@@ -441,7 +441,7 @@ function ProfilePage() {
             <h3>Consultation</h3>
             <p>Sugathi Clinic<br />Jayanagar, Bengaluru</p>
             <p>Manipal Hospital<br />Electronic City, Bengaluru</p>
-            <a href="tel:+919019929234">+91 90199 29234</a>
+            <a href="tel:+919900158078">9900158078</a>
           </div>
         </div>
         <div className="container footer-bottom">
@@ -475,9 +475,9 @@ function App({ route = '/' }) {
         <div className="topbar">
           <div className="container topbar-inner">
             <p>Specialised gastroenterology care in Jayanagar &amp; Electronic City</p>
-            <a href="tel:+919019929234">
+            <a href="tel:+919900158078">
               <Icon name="phone" size={16} />
-              +91 90199 29234
+              9900158078
             </a>
           </div>
         </div>
@@ -737,9 +737,9 @@ function App({ route = '/' }) {
                 <Icon name="calendar" size={20} />
                 Book appointment
               </a>
-              <a className="button button-ghost" href="tel:+919019929234">
+              <a className="button button-ghost" href="tel:+919900158078">
                 <Icon name="phone" size={20} />
-                +91 90199 29234
+                9900158078
               </a>
             </div>
           </div>
@@ -771,7 +771,7 @@ function App({ route = '/' }) {
             <h3>Consultation</h3>
             <p>Sugathi Clinic<br />Jayanagar, Bengaluru</p>
             <p>Manipal Hospital<br />Electronic City, Bengaluru</p>
-            <a href="tel:+919019929234">+91 90199 29234</a>
+            <a href="tel:+919900158078">9900158078</a>
           </div>
           <div>
             <h3>Appointment</h3>
