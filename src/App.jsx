@@ -401,7 +401,12 @@ function ProfilePage() {
 function App({ route = '/' }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
-  if (route === '/profile' || route === '/profile/') {
+  if (
+    route === '/profile' ||
+    route === '/profile/' ||
+    route.endsWith('/profile') ||
+    route.endsWith('/profile/')
+  ) {
     return <ProfilePage />
   }
 
